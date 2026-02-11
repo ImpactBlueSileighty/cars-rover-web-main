@@ -1,0 +1,200 @@
+/* --- Основные настройки --- */
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --border-color: #ffffff;
+    --active-color: #ffffff; /* Белый для активности */
+    --alert-color: #ffffff;  /* Тоже белый, но можно сделать мигание */
+    --dim-color: #444444;    /* Для неактивных элементов */
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Courier New', Courier, monospace; /* Моноширинный шрифт */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- Логотип --- */
+.header-left {
+    display: flex;
+    align-items: center; /* Центрируем лого и текст по вертикали */
+    gap: 15px;           /* Расстояние между лого и текстом */
+}
+
+.logo {
+    height: 40px;        /* Высота логотипа (чуть меньше высоты хедера 60px) */
+    width: auto;         /* Ширина подстроится автоматически */
+    object-fit: contain; /* Сохраняет пропорции */
+    
+    /* Если логотип черный, можно инвертировать его в белый фильтром: */
+    /* filter: invert(1); */
+}
+
+/* --- Header --- */
+header {
+    height: 60px;
+    border-bottom: 2px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+    background: #000;
+}
+
+.status-indicator {
+    padding: 5px 15px;
+    border: 1px solid var(--dim-color);
+    font-weight: bold;
+}
+
+.status-indicator.connected {
+    background-color: #fff;
+    color: #000;
+    border-color: #fff;
+}
+
+.status-indicator.disconnected {
+    color: #fff;
+    border: 1px dashed #fff;
+    opacity: 0.5;
+}
+
+/* --- Layout --- */
+main {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 250px 1fr 250px; /* Боковые панели по 250px */
+    gap: 0;
+}
+
+/* --- Panels (Left & Right) --- */
+aside {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-right: 1px solid var(--dim-color);
+}
+.panel-right {
+    border-right: none;
+    border-left: 1px solid var(--dim-color);
+}
+
+.telemetry-block {
+    margin-bottom: 20px;
+}
+
+.label {
+    font-size: 0.8em;
+    color: #aaa;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333;
+    padding-bottom: 2px;
+}
+
+.value-large { font-size: 2.5em; font-weight: bold; }
+.value-medium { font-size: 1.5em; }
+.unit { font-size: 1em; color: #888; }
+.sub-value { font-size: 0.9em; color: #888; margin-top: 5px; }
+
+/* Battery Bar */
+.battery-bar-container {
+    height: 10px;
+    width: 100%;
+    border: 1px solid #fff;
+    margin-top: 5px;
+    padding: 1px;
+}
+.battery-bar-fill {
+    height: 100%;
+    background-color: #fff;
+    transition: width 0.5s ease;
+}
+
+/* --- Video Section --- */
+.video-container {
+    position: relative;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+#video-stream {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+#no-signal-msg {
+    position: absolute;
+    color: #fff;
+    font-size: 2em;
+    border: 2px solid #fff;
+    padding: 20px;
+    background: #000;
+}
+
+.crosshair {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    color: rgba(255,255,255,0.3);
+    pointer-events: none;
+}
+
+/* --- Controls (WASD) --- */
+.control-viz {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.wasd-wrapper {
+    display: grid;
+    grid-template-areas: 
+        ". w ."
+        "a s d";
+    gap: 5px;
+}
+.key {
+    width: 50px; height: 50px;
+    border: 2px solid #555;
+    color: #555;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 20px;
+}
+.key.active {
+    background: #fff;
+    color: #000;
+    border-color: #fff;
+}
+#btn-w { grid-area: w; }
+#btn-a { grid-area: a; }
+#btn-s { grid-area: s; }
+#btn-d { grid-area: d; }
+
+/* --- Console Log --- */
+.console-log-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+#console-log {
+    background: #050505;
+    border: 1px solid #333;
+    padding: 10px;
+    font-size: 0.8em;
+    overflow-y: auto;
+    height: 100%;
+    font-family: monospace;
+}
+.log-line { margin-bottom: 4px; border-bottom: 1px dashed #222; }
